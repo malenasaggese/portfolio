@@ -42,12 +42,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .lang{font:inherit;font-size:14px;letter-spacing:.04em;background:none;border:1px solid var(--line);border-radius:14px;padding:4px 12px;color:var(--soft);cursor:pointer;min-height:32px;align-self:center}
 .lang:hover{color:var(--ink);border-color:var(--ink)}
 .lang b{color:var(--ink);font-weight:600}
-.hero{position:relative;aspect-ratio:21/9;max-height:78vh;width:100%;overflow:hidden;background:var(--tile)}
+.hero{position:relative;display:flex;justify-content:center;padding:clamp(12px,2vw,24px) max(4vw,16px) 0;width:100%;overflow:hidden}
 .hero svg{width:100%;height:100%}
 .hero .cap{position:absolute;left:max(4vw,16px);bottom:18px;color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero .cap b{font-weight:500}
 .hero .cap a{text-decoration:none}
-.hero .th{object-position:center 60%}
+.hv{position:relative;width:min(100%,calc(82vh * 4 / 3));aspect-ratio:4/3;background:#000;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .gnote{margin:28px 0 0;color:var(--soft);font-size:15px;max-width:44em}
 .stills.real .frame{aspect-ratio:4/3}
 .player.priv .play{place-items:end start;padding:18px}
@@ -136,7 +137,7 @@ dd{margin:0}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:24px}
 @media(max-width:800px){.intro,.info,.bio{grid-template-columns:minmax(0,1fr)}.intro p{justify-self:start}.bio .ph{max-width:340px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>div:last-child{grid-column:1/-1}}
-@media(max-width:600px){header{position:relative}header .wrap{position:relative;padding-block:16px 10px}nav{gap:4px 18px}.lang{position:absolute;right:0;top:14px}.logo{padding-right:90px}.trio{grid-template-columns:minmax(0,1fr)}.grid,.cols{grid-template-columns:minmax(0,1fr)}.hero{aspect-ratio:4/3}.stills{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.logo small{display:none}}
+@media(max-width:600px){.hero{padding:0}header{position:relative}header .wrap{position:relative;padding-block:16px 10px}nav{gap:4px 18px}.lang{position:absolute;right:0;top:14px}.logo{padding-right:90px}.trio{grid-template-columns:minmax(0,1fr)}.grid,.cols{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.logo small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame svg{transition:none}}
 </style>
 </head>
@@ -235,7 +236,7 @@ if(embeddable&&matchMedia("(hover:hover)").matches){
  document.addEventListener("mouseover",e=>{const f=e.target.closest(".hov");if(!f||f.querySelector("iframe.prev"))return;clearTimeout(tm);tm=setTimeout(()=>{if(!f.matches(":hover"))return;const id=yid(f.dataset.u);f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&start=15&end=18"></iframe>`);const fr=f.querySelector("iframe.prev");setTimeout(()=>fr.remove(),3600)},250)});
  document.addEventListener("mouseout",e=>{const f=e.target.closest(".hov");if(!f||f.contains(e.relatedTarget))return;clearTimeout(tm);f.querySelectorAll("iframe.prev").forEach(i=>i.remove())});
 }
-function renderHero(){document.getElementById("hero").innerHTML=`<img class="th" src="img/tesis-07.jpg" alt="${T("Fotograma de Los lugares que dejamos: un auto por un camino rural al atardecer","Still from Los lugares que dejamos: a car on a country road at sunset")}"><p class="cap"><a href="#los-lugares-que-dejamos"><b>Los lugares que dejamos</b> · ${T("en postproducción","in post-production")}</a></p>`}
+function renderHero(){document.getElementById("hero").innerHTML=`<div class="hv"><video src="video/teaser-los-lugares-que-dejamos.mp4" poster="img/tesis-07.jpg" muted ${matchMedia("(prefers-reduced-motion: reduce)").matches?"":"autoplay"} loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload" aria-label="${T("Teaser de Los lugares que dejamos","Teaser for Los lugares que dejamos")}"></video><p class="cap"><a href="#los-lugares-que-dejamos"><b>Los lugares que dejamos</b> · ${T("en postproducción","in post-production")}</a></p></div>`;const v=document.querySelector("#hero video");if(v){v.muted=true;v.play&&v.play().catch(()=>{})}}
 document.getElementById("ph").innerHTML=`<img class="th" src="img/malena.jpg" alt="Retrato de Malena Saggese" style="position:static;object-position:center 25%">`;
 const EN={sub:"Director and screenwriter",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Director and screenwriter",also:"Casting and directing actors",
 intro:"I'm a filmmaker who graduated from the National University of La Plata, Argentina. I love bringing ideas to the screen, creating as part of a team and enjoying the process.",
@@ -271,10 +272,10 @@ document.addEventListener("click",e=>{
 function project(x){
  const i=P.indexOf(x);x=L(x);const _i=i,prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
  const player=x.private
-  ?`<div class="player priv">${x.cover?`<img class="th" src="img/tesis-05.jpg" alt="" style="object-position:center 40%">`:art(x.scene,x.pal,x.id+"p")}<div class="play"><span>${T("Reservado para festivales · visionado a pedido","Reserved for festivals · screening on request")}</span></div></div>`
+  ?`<div class="player priv">${x.cover?`<img class="th" src="img/tesis-05.jpg" alt="" style="object-position:center 40%">`:art(x.scene,x.pal,x.id+"p")}<div class="play"><span>${T("Reservado para festivales","Reserved for festivals")}</span></div></div>`
   :`<div id="pbox">${playerHTML(x,0)}</div>${x.vids.length>1?`<div class="vids" role="group" aria-label="Videoclips">${x.vids.map(([l,u],k)=>`<button type="button" class="vb" data-k="${k}" aria-pressed="${k===0}"><span class="vf">${art(x.scene,x.pal,x.id+"v"+k,shots[k+1])}${thumb(u,"th")}<i></i></span><span>${esc(l)}</span></button>`).join("")}</div>`:""}`;
  return `<a class="back" href="#inicio">← ${T("Trabajos","Work")}</a><h1>${esc(x.t)}</h1><div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${player}
- <div class="info"><dl>${x.credits.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="syn"><p>${esc(x.syn)}</p>${x.private?`<p class="note">${T("La película está reservada para su estreno en festivales y no se publica online. Si querés verla, escribime y te comparto un enlace privado.","The film is being held for its festival premiere and is not available online. If you'd like to watch it, write to me and I'll send you a private link.")}</p><a class="btn" href="mailto:malesaggese@gmail.com?subject=${T("Visionado%20de%20Los%20lugares%20que%20dejamos","Screening%20request%3A%20Los%20lugares%20que%20dejamos")}">${T("Solicitar visionado","Request a screening")}</a>`:""}</div></div>
+ <div class="info"><dl>${x.credits.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="syn"><p>${esc(x.syn)}</p>${x.private?`<p class="note">${T("La película está reservada para su estreno en festivales y no se publica online.","The film is being held for its festival premiere and is not available online.")}</p>`:""}</div></div>
  ${!x.imgs?"":`<div class="stills${x.imgs?" real":""}">${x.imgs?x.imgs.map((u,k)=>`<div class="frame"><img class="th" loading="lazy" src="${u}" alt="${T("Fotograma","Still")} ${k+1} ${T("de","from")} ${esc(x.t)}"></div>`).join(""):shots.map((v,k)=>`<div class="frame">${art(x.scene,x.pal,x.id+"s"+k,v)}</div>`).join("")}</div>`}${x.note?`<p class="gnote">${esc(x.note)}</p>`:""}
  <div class="pn"><a href="#${prev.id}"><small>${T("Anterior","Previous")}</small><span>${esc(prev.t)}</span></a><a href="#${next.id}"><small>${T("Siguiente","Next")}</small><span>${esc(next.t)}</span></a></div>`;
 }
