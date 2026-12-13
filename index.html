@@ -149,7 +149,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </head>
 <body>
 <header class="pad"><div class="wrap">
-<a class="logo" href="#inicio">Malena Saggese<small data-i="sub">Directora y guionista</small></a>
+<a class="logo" href="#inicio">Malena Saggese<small data-i="sub">Realizadora Audiovisual</small></a>
 <nav aria-label="Principal"><a href="#inicio" data-nav="inicio" data-i="nWork">Trabajos</a><a href="#bio" data-nav="bio" data-i="nAbout">Sobre mí</a><a href="#bio-contacto" data-nav="contacto" data-i="nContact">Contacto</a><a href="cv/Malena-Saggese-CV.pdf" target="_blank" rel="noopener" class="cvl" data-i="nCv">CV ↓</a><button type="button" class="lang" id="lang" aria-label="Change language / Cambiar idioma"><b>ES</b> / EN</button></nav>
 </div></header>
 
@@ -245,7 +245,7 @@ if(embeddable&&matchMedia("(hover:hover)").matches){
 }
 function renderHero(){document.getElementById("hero").innerHTML=`<div class="hv"><video src="video/teaser-los-lugares-que-dejamos.mp4" poster="img/tesis-07.jpg" muted ${matchMedia("(prefers-reduced-motion: reduce)").matches?"":"autoplay"} loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload" aria-label="${T("Teaser de Los lugares que dejamos","Teaser for Los lugares que dejamos")}"></video><p class="cap"><a href="#los-lugares-que-dejamos"><b>Los lugares que dejamos</b> · ${T("en postproducción","in post-production")}</a></p></div>`;const v=document.querySelector("#hero video");if(v){v.muted=true;v.play&&v.play().catch(()=>{})}}
 document.getElementById("ph").innerHTML=`<img class="th" src="img/malena.jpg" alt="Retrato de Malena Saggese" style="position:static;object-position:center 25%">`;
-const EN={sub:"Director and screenwriter",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Malena Saggese",role:"Filmmaker",also1:"Director and screenwriter",also:"Casting and directing actors",
+const EN={sub:"Filmmaker",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Malena Saggese",role:"Filmmaker",also1:"Director and screenwriter",also:"Casting and directing actors",
 intro:"I hold a degree in Audiovisual Arts from the National University of La Plata, Argentina. I love bringing ideas to the screen, creating as part of a team and enjoying the process.",
 works:"Work",fAll:"All",fMv:"Music videos",fFic:"Fiction",about:"About me",
 b1:"If you've made it this far, I guess you'd like to know a little more about me. I'm Malena Saggese, I'm 23, and what I love most is writing and directing fiction projects and music videos. I'm also often involved in casting and in directing actors.",
