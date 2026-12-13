@@ -51,7 +51,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .gnote{margin:28px 0 0;color:var(--soft);font-size:15px;max-width:44em}
 .stills.real .frame{aspect-ratio:4/3}
-.player.priv .play{place-items:end start;padding:18px}
+.tz{position:relative;width:min(100%,calc(80vh * 4 / 3));aspect-ratio:4/3;margin:0 auto;background:#000;overflow:hidden}
+.tz video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tzl{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 12px;border-radius:14px}
+.snd{position:absolute;right:12px;top:8px;font:inherit;font-size:14px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:0 16px;min-height:40px;cursor:pointer}
+.snd:hover{background:rgba(0,0,0,.8)}
 .stills.real .frame:first-child{aspect-ratio:16/9}
 .frame img,.hero img{-webkit-user-drag:none;user-select:none}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:clamp(28px,4.5vw,64px) clamp(8px,1.5vw,16px);align-items:end}
@@ -267,6 +271,8 @@ const btns=[...document.querySelectorAll(".filters button")];
 btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(o=>o.setAttribute("aria-pressed",o===b));const f=b.dataset.f;grid.querySelectorAll(".work").forEach(w=>w.hidden=!(f==="todos"||w.dataset.cat===f))}));
 function playerHTML(x,k){const [l,u]=x.vids[k];return `<a class="player hov" href="${u}" target="_blank" rel="noopener" data-u="${u}">${x.cover?`<img class="th" src="${x.cover}" alt="">`:art(x.scene,x.pal,x.id+"p"+k)+thumb(u,"th")}<div class="play"><span><i></i>${esc(l)}</span></div></a><p class="yt"><a href="${u}" target="_blank" rel="noopener">${/^(Ver|Watch) /.test(l)?T("Ver en YouTube","Watch on YouTube"):T(`Ver “${esc(l)}” en YouTube`,`Watch “${esc(l)}” on YouTube`)} ↗</a></p>`}
 document.addEventListener("click",e=>{
+ const sb=e.target.closest(".snd");
+ if(sb){const v=sb.parentNode.querySelector("video");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sb.setAttribute("aria-pressed",!v.muted);sb.textContent=v.muted?T("🔇 Activar sonido","🔇 Turn sound on"):T("🔊 Silenciar","🔊 Mute");return}
  const vb=e.target.closest(".vb");
  if(vb){const x=L(P.find(p=>p.id===location.hash.slice(1)));document.getElementById("pbox").innerHTML=playerHTML(x,+vb.dataset.k);document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b===vb));return}
  const pl=e.target.closest("a.player[data-u]");
@@ -275,7 +281,7 @@ document.addEventListener("click",e=>{
 function project(x){
  const i=P.indexOf(x);x=L(x);const _i=i,prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
  const player=x.private
-  ?`<div class="player priv">${x.cover?`<img class="th" src="img/tesis-05.jpg" alt="" style="object-position:center 40%">`:art(x.scene,x.pal,x.id+"p")}<div class="play"><span>${T("Reservado para festivales","Reserved for festivals")}</span></div></div>`
+  ?`<div class="tz"><video src="video/teaser-los-lugares-que-dejamos.mp4" poster="img/tesis-07.jpg" muted autoplay loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload" aria-label="${T("Teaser de Los lugares que dejamos","Teaser for Los lugares que dejamos")}"></video><span class="tzl">${T("Teaser · película reservada para festivales","Teaser · film reserved for festivals")}</span><button type="button" class="snd" aria-pressed="false">${T("🔇 Activar sonido","🔇 Turn sound on")}</button></div>`
   :`<div id="pbox">${playerHTML(x,0)}</div>${x.vids.length>1?`<div class="vids" role="group" aria-label="Videoclips">${x.vids.map(([l,u],k)=>`<button type="button" class="vb" data-k="${k}" aria-pressed="${k===0}"><span class="vf">${art(x.scene,x.pal,x.id+"v"+k,shots[k+1])}${thumb(u,"th")}<i></i></span><span>${esc(l)}</span></button>`).join("")}</div>`:""}`;
  return `<a class="back" href="#inicio">← ${T("Trabajos","Work")}</a><h1>${esc(x.t)}</h1><div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${player}
  <div class="info"><dl>${x.credits.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="syn"><p>${esc(x.syn)}</p>${x.private?`<p class="note">${T("La película está reservada para su estreno en festivales y no se publica online.","The film is being held for its festival premiere and is not available online.")}</p>`:""}</div></div>
@@ -286,7 +292,7 @@ const views={inicio:document.getElementById("v-inicio"),proyecto:document.getEle
 function route(keep){
  const h=location.hash.slice(1);const x=P.find(p=>p.id===h);
  let v=x?"proyecto":(h==="bio"||h==="bio-contacto")?"bio":"inicio";
- if(x)document.getElementById("proj").innerHTML=project(x);
+ if(x){document.getElementById("proj").innerHTML=project(x);const tv=document.querySelector(".tz video");if(tv){tv.muted=true;tv.play().catch(()=>{})}}
  for(const k in views)views[k].hidden=k!==v;
  document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",(v==="bio"&&a.dataset.nav!=="inicio"&&(h==="bio"?a.dataset.nav==="bio":a.dataset.nav==="contacto"))||(v!=="bio"&&a.dataset.nav==="inicio")));
  if(keep)return;if(h==="bio-contacto")document.getElementById("bio-contacto").scrollIntoView();else window.scrollTo(0,0);
