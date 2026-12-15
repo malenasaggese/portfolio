@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .player .play span{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.45);padding:12px 20px;border-radius:30px}
 
 .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.prev{position:absolute;inset:-12% 0;width:100%;height:124%;border:0;pointer-events:none;z-index:2}
+.prev{position:absolute;inset:-12% 0;width:100%;height:124%;border:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .9s ease}.prev.on{opacity:1}
 .work.wide{grid-column:1/-1}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
 .trio .frame .pl{right:10px;bottom:10px}
@@ -248,11 +248,11 @@ function renderGrid(){grid.innerHTML=P.map(L).map(x=>`<a class="work${x.vids&&x.
 }
 if(embeddable){
  const prevSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&loop=1&playlist=${id}&disablekb=1&iv_load_policy=3`;
- const startPrev=f=>{if(f.querySelector("iframe.prev"))return;f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay; encrypted-media" src="${prevSrc(yid(f.dataset.u))}"></iframe>`)};
+ const startPrev=f=>{if(f.querySelector("iframe.prev"))return;f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay; encrypted-media" src="${prevSrc(yid(f.dataset.u))}" onload="setTimeout(()=>this.classList.add('on'),600)"></iframe>`)};
  const stopPrev=f=>f.querySelectorAll("iframe.prev").forEach(i=>i.remove());
  if(matchMedia("(hover:hover)").matches){
   let tm;
-  document.addEventListener("mouseover",e=>{const f=e.target.closest(".hov");if(!f||f.querySelector("iframe.prev"))return;clearTimeout(tm);tm=setTimeout(()=>{if(f.matches(":hover"))startPrev(f)},200)});
+  document.addEventListener("mouseover",e=>{const f=e.target.closest(".hov");if(!f||f.querySelector("iframe.prev"))return;clearTimeout(tm);tm=setTimeout(()=>{if(f.matches(":hover"))startPrev(f)},900)});
   document.addEventListener("mouseout",e=>{const f=e.target.closest(".hov");if(!f||f.contains(e.relatedTarget))return;clearTimeout(tm);stopPrev(f)});
  }else if("IntersectionObserver" in window){
   // En celular: se reproduce sin sonido el video que está a la vista, de a uno por vez
