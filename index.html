@@ -52,8 +52,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero video.on{opacity:1}
 .hero .snd{z-index:3}
 @media (max-width:600px){.hero .snd{font-size:12px;min-height:30px;padding:0 11px;right:8px;top:6px}.hero .cap{font-size:12px;bottom:10px}}
-.reelbox{margin-top:34px;max-width:760px}
-.reelbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;margin-top:8px}
+.reelsec{margin-top:clamp(48px,7vw,90px);margin-bottom:clamp(40px,6vw,72px)}
+.reelsec video{display:block;width:min(100%,calc(80vh * 16 / 9));aspect-ratio:16/9;background:#000;margin:0 auto}
 .gnote{margin:28px 0 0;color:var(--soft);font-size:15px;max-width:44em}
 .stills.real .frame{aspect-ratio:4/3}
 .tz{position:relative;width:min(100%,calc(80vh * 4 / 3));aspect-ratio:4/3;margin:0 auto;background:#000;overflow:hidden}
@@ -173,6 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <div class="pad"><div class="wrap">
 <div class="bar"><h2 data-i="works">Trabajos</h2><div class="filters" role="group" aria-label="Filtrar trabajos"><button type="button" data-f="todos" aria-pressed="true" data-i="fAll">Todo</button><button type="button" data-f="videoclip" aria-pressed="false" data-i="fMv">Videoclips</button><button type="button" data-f="ficcion" aria-pressed="false" data-i="fFic">Ficción</button></div></div>
 <div class="grid" id="grid"></div>
+<div class="reelsec" id="reel"><div class="bar"><h2 data-i="lReel">Reel audiovisual</h2></div><video src="video/reel-malena-saggese.mp4" poster="img/reel-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload" aria-label="Reel audiovisual de Malena Saggese"></video></div>
 <div class="thanks"><p data-i="thx">Gracias por recorrer algunas de mis producciones. Si te interesa mi trabajo, escribime y nos ponemos en contacto.</p><p class="sig">Malena</p><a class="btn" href="#bio-contacto" data-i="thxBtn">Contacto</a></div>
 </div></div>
 </section>
@@ -196,7 +197,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <div data-i="c3"><h2>Idiomas y herramientas</h2><ul><li><b>Inglés avanzado</b><span>B2 First</span></li><li><b>Italiano básico</b><span>A1</span></li><li><b>Adobe Premiere</b><span>Edición</span></li></ul></div>
 <div data-i="c4"><h2>Otras experiencias</h2><ul><li><b>Work and Travel en Estados Unidos</b><span>Cuatro meses en Lincoln, New Hampshire, como recepcionista en Loon Mountain y anfitriona en One Love Brewery. Atención al público, resolución de problemas sobre la marcha y comunicación con gente muy distinta.</span></li><li><b>Obras de teatro infantiles · Teatro La Cueva</b><span>Chivilcoy. Coordinación de actores, backstage, logística y actuación.</span></li></ul></div>
 </div>
-<div id="bio-contacto" class="cbox"><p style="color:var(--soft);margin-bottom:6px" data-i="cLab">Contacto</p><p class="clab" data-i="lMail">Mail:</p><p class="contact"><a href="mailto:malesaggese@gmail.com">malesaggese@gmail.com</a></p><p class="clab" data-i="lTel">Teléfono:</p><p class="contact"><a href="tel:+5492346409744">+54 9 2346 409744</a></p><p style="font-size:15px;margin-top:-6px"><a href="https://wa.me/5492346409744" target="_blank" rel="noopener" style="color:var(--soft)">WhatsApp ↗</a></p><p style="color:var(--soft);font-size:15px" data-i="avail">Disponible para asistencia de dirección, casting, dirección de actores y proyectos propios.</p><a class="btn" href="cv/Malena-Saggese-CV.pdf" target="_blank" rel="noopener" data-i="cvBtn">Descargar CV (PDF)</a><div class="reelbox"><p class="clab" data-i="lReel">Reel audiovisual</p><video src="video/reel-malena-saggese.mp4" poster="img/reel-poster.jpg" controls playsinline preload="none" controlslist="nodownload" aria-label="Reel audiovisual de Malena Saggese"></video></div></div>
+<div id="bio-contacto" class="cbox"><p style="color:var(--soft);margin-bottom:6px" data-i="cLab">Contacto</p><p class="clab" data-i="lMail">Mail:</p><p class="contact"><a href="mailto:malesaggese@gmail.com">malesaggese@gmail.com</a></p><p class="clab" data-i="lTel">Teléfono:</p><p class="contact"><a href="tel:+5492346409744">+54 9 2346 409744</a></p><p style="font-size:15px;margin-top:-6px"><a href="https://wa.me/5492346409744" target="_blank" rel="noopener" style="color:var(--soft)">WhatsApp ↗</a></p><p style="color:var(--soft);font-size:15px" data-i="avail">Disponible para asistencia de dirección, casting, dirección de actores y proyectos propios.</p><a class="btn" href="cv/Malena-Saggese-CV.pdf" target="_blank" rel="noopener" data-i="cvBtn">Descargar CV (PDF)</a></div>
 </div></section>
 </main>
 
