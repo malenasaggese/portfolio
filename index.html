@@ -70,6 +70,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .filters button{font:inherit;font-size:15px;background:none;border:0;padding:10px 0;color:var(--soft);cursor:pointer;min-height:44px}
 .filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.4vw,32px);padding-bottom:clamp(40px,6vw,80px)}
+.edu{margin:clamp(18px,2.5vw,28px) 0 clamp(36px,5vw,60px);font-size:15px;color:var(--soft);line-height:1.6}
+.edu b{color:var(--ink);font-weight:600}
+.edu a{color:var(--ink);white-space:nowrap;text-underline-offset:4px}
 .thanks{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,56px) clamp(48px,8vw,100px);max-width:40em}
 .thanks p{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:0 0 10px}
 .thanks .sig{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(28px,3vw,36px);margin:0 0 22px}
@@ -161,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <section class="view" id="v-inicio">
 <div class="pad"><div class="wrap"><div class="intro"><div><h1 data-i="h1">Malena Saggese</h1><p class="role" data-i="role">Realizadora Audiovisual</p><p class="also"><span data-i="also1">Directora y guionista</span><br><span data-i="also">Casting y dirección de actores</span></p></div><p data-i="intro">Soy licenciada en Artes Audiovisuales, egresada de la Universidad Nacional de La Plata. Me gusta llevar las ideas a la pantalla, crear en equipo y disfrutar del proceso. Por acá podés ver algunos de mis proyectos:</p></div></div></div>
 <div class="hero" id="hero"></div>
-<div class="gap"></div>
+<div class="pad"><div class="wrap"><p class="edu"><b data-i="eduL">Formación:</b> <span data-i="eduT">Licenciatura en Artes Audiovisuales (UNLP) · Tecnicatura en Teatro y Actuación (La Nonna)</span> <a href="#bio-formacion" data-i="eduM">Ver más →</a></p></div></div>
 <div class="pad"><div class="wrap">
 <div class="bar"><h2 data-i="works">Trabajos</h2><div class="filters" role="group" aria-label="Filtrar trabajos"><button type="button" data-f="todos" aria-pressed="true" data-i="fAll">Todo</button><button type="button" data-f="videoclip" aria-pressed="false" data-i="fMv">Videoclips</button><button type="button" data-f="ficcion" aria-pressed="false" data-i="fFic">Ficción</button></div></div>
 <div class="grid" id="grid"></div>
@@ -182,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <p data-i="b5">Cuando no estoy filmando, estoy leyendo, viendo películas o actuando en producciones teatrales ❤️</p>
 </div>
 </div>
-<div class="cols">
+<div class="cols" id="bio-formacion">
 <div data-i="c1"><h2>Formación</h2><ul><li><b>Licenciatura en Artes Audiovisuales</b><span>Orientación Realización · Facultad de Artes, UNLP · 2022–2026</span></li><li><b>Tecnicatura en Teatro y Actuación</b><span>Escuela de Teatro La Nonna · 2026</span></li></ul></div>
 <div data-i="c2"><h2>Seminarios y cursos</h2><ul><li><b>Distribución y producción</b><span>UNLP · 2026</span></li><li><b>Foley</b><span>UNLP · 2026</span></li><li><b>Dirección de arte: diálogos entre el teatro y el cine</b><span>2025</span></li><li><b>Taller de arte y vestuario</b><span>2025</span></li><li><b>Maquillaje y FX forense para medios audiovisuales</b><span>UNLP · 2024</span></li></ul></div>
 <div data-i="c3"><h2>Idiomas y herramientas</h2><ul><li><b>Inglés avanzado</b><span>B2 First</span></li><li><b>Italiano básico</b><span>A1</span></li><li><b>Adobe Premiere</b><span>Edición</span></li></ul></div>
@@ -198,7 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 {
 const P=[
  {id:"los-lugares-que-dejamos",en:{fmt:"Fiction short film",tags:["Family drama","Coming of age","Graduation project"],role:"Writer and director",badge:"In post-production",note:"A group project made as the graduation film for the Bachelor of Audiovisual Arts, Faculty of Arts, National University of La Plata (UNLP). Team: Malena Saggese, Melina A. Villanueva, Valentina Lorenzo and Agustin Reyes.",syn:"Rosario joins her mother Carolina and her grandmother Alba to clear out the family's country house before it is sold. Over those days, the family's desires, fears and secrets come to light, especially those surrounding an aunt who has been gone for 15 years. Facing that past sparks a confrontation the three of them need in order to move on.",credits:[["Format","Fiction short film"],["Genre","Drama, family drama"],["Themes","Generational bonds, coming of age, mother and daughter, adolescence"],["Context","Graduation project, UNLP"],["Year","2026"],["Director","Malena Saggese"],["Screenplay","Malena Saggese and Valentina Lorenzo"],["Status","In post-production"]]},t:"Los lugares que dejamos",cat:"ficcion",y:2026,fmt:"Cortometraje de ficción",tags:["Drama familiar","Coming of age","Proyecto de graduación"],role:"Guion y dirección",note:"Trabajo grupal realizado como proyecto de graduación de la Licenciatura en Artes Audiovisuales, Facultad de Artes, UNLP. Integrantes: Malena Saggese, Melina A. Villanueva, Valentina Lorenzo y Agustin Reyes.",who:"Facultad de Artes, UNLP",
-  syn:"Rosario acompaña a su madre Carolina y a su abuela Alba a limpiar una casa de campo familiar para su venta. Durante ese tiempo, los deseos, miedos y secretos familiares salen a la luz, especialmente los que rodean a una tía que lleva 15 años ausente. Enfrentar ese pasado detona una confrontación necesaria para que las tres puedan seguir adelante.",private:true,badge:"En postproducción",cover:"img/tesis-06.jpg",imgs:["02","01","10","03","06","13","04","08","09","11","12","14","07"].map(n=>`img/tesis-${n}.jpg`),scene:"door",pal:["#1c1418","#3a2a2f","#7d6a68","#c9b9a8","#f3d9a4"],
+  syn:"Rosario acompaña a su madre Carolina y a su abuela Alba a limpiar una casa de campo familiar para su venta. Durante ese tiempo, los deseos, miedos y secretos familiares salen a la luz, especialmente los que rodean a una tía que lleva 15 años ausente. Enfrentar ese pasado detona una confrontación necesaria para que las tres puedan seguir adelante.",private:true,badge:"En postproducción",cover:"img/tesis-06.jpg",imgs:["14","01","10","03","06","13","04","08","09","11","12","02","07"].map(n=>`img/tesis-${n}.jpg`),scene:"door",pal:["#1c1418","#3a2a2f","#7d6a68","#c9b9a8","#f3d9a4"],
   credits:[["Formato","Cortometraje de ficción"],["Género","Drama, drama familiar"],["Temáticas","Vínculos generacionales, coming of age, madre e hija, adolescencia"],["Marco","Proyecto de graduación, UNLP"],["Año","2026"],["Dirección","Malena Saggese"],["Guion","Malena Saggese y Valentina Lorenzo"],["Estado","En postproducción"]]},
  {id:"llueve-en-barcelona",en:{fmt:"Music video",tags:["Music video","Director"],role:"Director",syn:"I led the creative decisions, directed the music video, and put together and coordinated the crew.",note:"Creative design: concept developed together by Valentina Lorenzo, Melina Villanueva and Malena Saggese.",vids:[["Watch music video","https://youtu.be/Lsuv4FtDe-k"]],credits:[["Artist","Franco Maceroni"],["Year","2025"],["Director","Malena Saggese"],["Creative design","Valentina Lorenzo, Melina Villanueva and Malena Saggese"]]},t:"Llueve en Barcelona",cat:"videoclip",y:2025,fmt:"Videoclip",tags:["Videoclip","Dirección"],role:"Dirección",who:"Franco Maceroni",
   syn:"Llevé las decisiones creativas, dirigí el videoclip, armé y coordiné el equipo.",note:"Diseño creativo: idea desarrollada en conjunto por Valentina Lorenzo, Melina Villanueva y Malena Saggese.",scene:"rain",cover:"img/llueve-01.jpg",pal:["#0f1d33","#24406b","#5f86b5","#c9d8e8","#f3c26b"],
@@ -261,7 +264,7 @@ c1:'<h2>Education</h2><ul><li><b>Bachelor of Audiovisual Arts</b><span>Major in 
 c2:'<h2>Workshops and courses</h2><ul><li><b>Distribution and production</b><span>UNLP · 2026</span></li><li><b>Foley</b><span>UNLP · 2026</span></li><li><b>Art direction: dialogues between theatre and film</b><span>2025</span></li><li><b>Art and costume workshop</b><span>2025</span></li><li><b>Makeup and forensic FX for audiovisual media</b><span>UNLP · 2024</span></li></ul>',
 c3:'<h2>Languages and tools</h2><ul><li><b>English, advanced</b><span>B2 First</span></li><li><b>Italian, basic</b><span>A1</span></li><li><b>Spanish</b><span>Native</span></li><li><b>Adobe Premiere</b><span>Editing</span></li></ul>',
 c4:'<h2>Other experience</h2><ul><li><b>Work and Travel in the United States</b><span>Four months in Lincoln, New Hampshire, as a receptionist at Loon Mountain and a host at One Love Brewery. Customer service, solving problems on the fly and communicating with very different people.</span></li><li><b>Children&#39;s theatre productions · Teatro La Cueva</b><span>Chivilcoy, Argentina. Actor coordination, backstage, logistics and acting.</span></li></ul>',
-cLab:"Contact",avail:"Available for assistant directing, casting, directing actors and my own projects.",nCv:"CV ↓",thx:"Thanks for taking a look at some of my work. If you're interested in what I do or would like to work together, write to me and we'll get in touch.",thxBtn:"Contact",lMail:"Email:",lTel:"Phone:",cvBtn:"Download CV (PDF, in Spanish)"};
+cLab:"Contact",avail:"Available for assistant directing, casting, directing actors and my own projects.",nCv:"CV ↓",thx:"Thanks for taking a look at some of my work. If you're interested in what I do or would like to work together, write to me and we'll get in touch.",thxBtn:"Contact",eduL:"Education:",eduT:"Bachelor of Audiovisual Arts (UNLP) · Technical degree in Theatre and Acting (La Nonna)",eduM:"See more →",lMail:"Email:",lTel:"Phone:",cvBtn:"Download CV (PDF, in Spanish)"};
 const ES={};document.querySelectorAll("[data-i]").forEach(e=>ES[e.dataset.i]=e.innerHTML);
 function applyLang(first){
  document.documentElement.lang=lang;
@@ -296,14 +299,14 @@ function project(x){
 const views={inicio:document.getElementById("v-inicio"),proyecto:document.getElementById("v-proyecto"),bio:document.getElementById("v-bio")};
 function route(keep){
  const h=location.hash.slice(1);const x=P.find(p=>p.id===h);
- let v=x?"proyecto":(h==="bio"||h==="bio-contacto")?"bio":"inicio";
+ let v=x?"proyecto":/^bio/.test(h)?"bio":"inicio";
  if(x){document.getElementById("proj").innerHTML=project(x);const tv=document.querySelector(".tz video");if(tv){tv.muted=true;tv.play().catch(()=>{})}}
  for(const k in views)views[k].hidden=k!==v;
- document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",(v==="bio"&&a.dataset.nav!=="inicio"&&(h==="bio"?a.dataset.nav==="bio":a.dataset.nav==="contacto"))||(v!=="bio"&&a.dataset.nav==="inicio")));
- if(keep)return;if(h==="bio-contacto")document.getElementById("bio-contacto").scrollIntoView();else window.scrollTo(0,0);
+ document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",(v==="bio"&&a.dataset.nav!=="inicio"&&(h==="bio-contacto"?a.dataset.nav==="contacto":a.dataset.nav==="bio"))||(v!=="bio"&&a.dataset.nav==="inicio")));
+ if(keep)return;if(h==="bio-contacto"||h==="bio-formacion"){const t=document.getElementById(h);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:"instant"})}else window.scrollTo(0,0);
 }
 document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",false));
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",()=>route());route();
 }
 document.addEventListener("contextmenu",e=>{if(e.target.closest(".frame,.hero"))e.preventDefault()});
 </script>
