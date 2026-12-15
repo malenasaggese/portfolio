@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .frame{aspect-ratio:16/9;overflow:hidden;background:var(--tile);position:relative}
 .frame svg{width:100%;height:100%;transition:transform .6s ease}
 .frame>svg,.frame>.th{transform-origin:60% 50%}
-@media(prefers-reduced-motion:no-preference){.hov:hover>svg,.hov:hover>.th,.work:hover .frame>.th,.player:hover>.th,.player:hover>svg{animation:kb 7s ease-out forwards}}
+@media(prefers-reduced-motion:no-preference){.work:hover .frame:not(.hov)>.th,.work:hover .frame:not(.hov)>svg{animation:kb 7s ease-out forwards}}
 @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-3%,-2%)}}
 .flip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .flip.on{opacity:1}
@@ -162,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <main>
 <section class="view" id="v-inicio">
-<div class="pad"><div class="wrap"><div class="intro"><div><h1 data-i="h1">Malena Saggese</h1><p class="role" data-i="role">Realizadora Audiovisual</p><p class="also"><span data-i="also1">Directora y guionista</span><br><span data-i="also">Casting y dirección de actores</span></p></div><p data-i="intro">Soy licenciada en Artes Audiovisuales, egresada de la Universidad Nacional de La Plata. Me gusta llevar las ideas a la pantalla, crear en equipo y disfrutar del proceso. Por acá podés ver algunos de mis proyectos:</p></div></div></div>
+<div class="pad"><div class="wrap"><div class="intro"><div><h1 data-i="h1">Malena Saggese</h1><p class="role" data-i="role">Realizadora Audiovisual</p><p class="also" data-i="also">Dirección · Guion · Casting y dirección de actores</p></div><p data-i="intro">Soy licenciada en Artes Audiovisuales, egresada de la Universidad Nacional de La Plata. Me gusta llevar las ideas a la pantalla, crear en equipo y disfrutar del proceso. Por acá podés ver algunos de mis proyectos:</p></div></div></div>
 <div class="hero" id="hero"></div>
 <div class="pad"><div class="wrap"><p class="edu"><b data-i="eduL">Formación:</b> <a href="#bio-formacion" data-i="eduM">Ver más →</a></p></div></div>
 <div class="pad"><div class="wrap">
@@ -246,14 +246,25 @@ function renderGrid(){grid.innerHTML=P.map(L).map(x=>`<a class="work${x.vids&&x.
  document.addEventListener("mouseover",e=>{const w=e.target.closest(".work");if(!w||w.dataset.flip)return;const x=P.find(p=>"#"+p.id===w.getAttribute("href"));if(!x||!x.imgs)return;w.dataset.flip=1;const f=w.querySelector(".frame");f.insertAdjacentHTML("beforeend",x.imgs.map(u=>`<img class="flip" alt="" src="${u}">`).join(""));const L=[...f.querySelectorAll(".flip")];fi=0;clearInterval(ft);ft=setInterval(()=>{L.forEach((im,k)=>im.classList.toggle("on",k===fi));fi=(fi+1)%L.length},900)});
  document.addEventListener("mouseout",e=>{const w=e.target.closest(".work");if(!w||!w.dataset.flip||w.contains(e.relatedTarget))return;clearInterval(ft);w.querySelectorAll(".flip").forEach(i=>i.remove());delete w.dataset.flip});
 }
-if(embeddable&&matchMedia("(hover:hover)").matches){
- let tm;
- document.addEventListener("mouseover",e=>{const f=e.target.closest(".hov");if(!f||f.querySelector("iframe.prev"))return;clearTimeout(tm);tm=setTimeout(()=>{if(!f.matches(":hover"))return;const id=yid(f.dataset.u);f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&start=15&end=18"></iframe>`);const fr=f.querySelector("iframe.prev");setTimeout(()=>fr.remove(),3600)},250)});
- document.addEventListener("mouseout",e=>{const f=e.target.closest(".hov");if(!f||f.contains(e.relatedTarget))return;clearTimeout(tm);f.querySelectorAll("iframe.prev").forEach(i=>i.remove())});
+if(embeddable){
+ const prevSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&loop=1&playlist=${id}&start=8&disablekb=1&iv_load_policy=3`;
+ const startPrev=f=>{if(f.querySelector("iframe.prev"))return;f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay; encrypted-media" src="${prevSrc(yid(f.dataset.u))}"></iframe>`)};
+ const stopPrev=f=>f.querySelectorAll("iframe.prev").forEach(i=>i.remove());
+ if(matchMedia("(hover:hover)").matches){
+  let tm;
+  document.addEventListener("mouseover",e=>{const f=e.target.closest(".hov");if(!f||f.querySelector("iframe.prev"))return;clearTimeout(tm);tm=setTimeout(()=>{if(f.matches(":hover"))startPrev(f)},200)});
+  document.addEventListener("mouseout",e=>{const f=e.target.closest(".hov");if(!f||f.contains(e.relatedTarget))return;clearTimeout(tm);stopPrev(f)});
+ }else if("IntersectionObserver" in window){
+  // En celular: se reproduce sin sonido el video que está a la vista, de a uno por vez
+  let cur=null;
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{const f=en.target;if(en.isIntersecting&&en.intersectionRatio>=.7){if(cur&&cur!==f)stopPrev(cur);cur=f;startPrev(f)}else if(cur===f){stopPrev(f);cur=null}})},{threshold:[0,.7]});
+  const watch=()=>{io.disconnect();document.querySelectorAll(".view:not([hidden]) .hov").forEach(f=>io.observe(f))};
+  window._watchPrev=watch;setTimeout(watch,300);
+ }
 }
 function renderHero(){document.getElementById("hero").innerHTML=`<div class="hv"><video src="video/teaser-los-lugares-que-dejamos.mp4" poster="img/tesis-07.jpg" muted ${matchMedia("(prefers-reduced-motion: reduce)").matches?"":"autoplay"} loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload" aria-label="${T("Teaser de Los lugares que dejamos","Teaser for Los lugares que dejamos")}"></video><p class="cap"><a href="#los-lugares-que-dejamos"><b>Los lugares que dejamos</b> · ${T("en postproducción","in post-production")}</a></p></div>`;const v=document.querySelector("#hero video");if(v){v.muted=true;v.play&&v.play().catch(()=>{})}}
 document.getElementById("ph").innerHTML=`<img class="th" src="img/malena.jpg" alt="Retrato de Malena Saggese" style="position:static;object-position:center 25%">`;
-const EN={sub:"Filmmaker",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Malena Saggese",role:"Filmmaker",also1:"Director and screenwriter",also:"Casting and directing actors",
+const EN={sub:"Filmmaker",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Malena Saggese",role:"Filmmaker",also:"Directing · Screenwriting · Casting and directing actors",
 intro:"I hold a degree in Audiovisual Arts from the National University of La Plata, Argentina. I love bringing ideas to the screen, creating as part of a team and enjoying the process. Here you can see some of my projects:",
 works:"Work",fAll:"All",fMv:"Music videos",fFic:"Fiction",about:"About me",
 b1:"If you've made it this far, I guess you'd like to know a little more about me. I'm Malena Saggese, I'm 23, and what I love most is writing and directing fiction projects and music videos. I'm also often involved in casting and in directing actors.",
@@ -271,7 +282,7 @@ function applyLang(first){
  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.innerHTML=lang==="en"&&EN[k]?EN[k]:ES[k]});
  document.getElementById("lang").innerHTML=lang==="en"?'ES / <b>EN</b>':'<b>ES</b> / EN';
  document.querySelector(".filters").setAttribute("aria-label",T("Filtrar trabajos","Filter work"));
- renderGrid();renderHero();if(!first)route(true);
+ renderGrid();renderHero();if(!first)route(true);window._watchPrev&&setTimeout(window._watchPrev,100);
 }
 document.getElementById("lang").addEventListener("click",()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("lang",lang)}catch(e){}try{const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u)}catch(e){}applyLang()});
 applyLang(true);
@@ -306,7 +317,7 @@ function route(keep){
  if(keep)return;if(h==="bio-contacto"||h==="bio-formacion"){const t=document.getElementById(h);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:"instant"})}else window.scrollTo(0,0);
 }
 document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",false));
-window.addEventListener("hashchange",()=>route());route();
+window.addEventListener("hashchange",()=>{route();window._watchPrev&&setTimeout(window._watchPrev,100)});route();
 }
 document.addEventListener("contextmenu",e=>{if(e.target.closest(".frame,.hero"))e.preventDefault()});
 </script>
