@@ -69,7 +69,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .filters{display:flex;gap:4px 20px;flex-wrap:wrap}
 .filters button{font:inherit;font-size:15px;background:none;border:0;padding:10px 0;color:var(--soft);cursor:pointer;min-height:44px}
 .filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.4vw,32px);padding-bottom:clamp(48px,8vw,110px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.4vw,32px);padding-bottom:clamp(40px,6vw,80px)}
+.thanks{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,56px) clamp(48px,8vw,100px);max-width:40em}
+.thanks p{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:0 0 10px}
+.thanks .sig{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(28px,3vw,36px);margin:0 0 22px}
 .work{text-decoration:none;display:block}
 .work[hidden]{display:none}
 .frame{aspect-ratio:16/9;overflow:hidden;background:var(--tile);position:relative}
@@ -156,12 +159,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <main>
 <section class="view" id="v-inicio">
-<div class="pad"><div class="wrap"><div class="intro"><div><h1 data-i="h1">Malena Saggese</h1><p class="role" data-i="role">Realizadora Audiovisual</p><p class="also"><span data-i="also1">Directora y guionista</span><br><span data-i="also">Casting y dirección de actores</span></p></div><p data-i="intro">Soy licenciada en Artes Audiovisuales, egresada de la Universidad Nacional de La Plata. Me gusta llevar las ideas a la pantalla, crear en equipo y disfrutar del proceso. Por acá podés ver algunos de mis proyectos.</p></div></div></div>
+<div class="pad"><div class="wrap"><div class="intro"><div><h1 data-i="h1">Malena Saggese</h1><p class="role" data-i="role">Realizadora Audiovisual</p><p class="also"><span data-i="also1">Directora y guionista</span><br><span data-i="also">Casting y dirección de actores</span></p></div><p data-i="intro">Soy licenciada en Artes Audiovisuales, egresada de la Universidad Nacional de La Plata. Me gusta llevar las ideas a la pantalla, crear en equipo y disfrutar del proceso. Por acá podés ver algunos de mis proyectos:</p></div></div></div>
 <div class="hero" id="hero"></div>
 <div class="gap"></div>
 <div class="pad"><div class="wrap">
 <div class="bar"><h2 data-i="works">Trabajos</h2><div class="filters" role="group" aria-label="Filtrar trabajos"><button type="button" data-f="todos" aria-pressed="true" data-i="fAll">Todo</button><button type="button" data-f="videoclip" aria-pressed="false" data-i="fMv">Videoclips</button><button type="button" data-f="ficcion" aria-pressed="false" data-i="fFic">Ficción</button></div></div>
 <div class="grid" id="grid"></div>
+<div class="thanks"><p data-i="thx">Gracias por recorrer algunas de mis producciones. Si te interesa mi trabajo o querés que hagamos algo juntos, escribime y nos ponemos en contacto.</p><p class="sig">Malena</p><a class="btn" href="#bio-contacto" data-i="thxBtn">Contacto</a></div>
 </div></div>
 </section>
 
@@ -247,7 +251,7 @@ if(embeddable&&matchMedia("(hover:hover)").matches){
 function renderHero(){document.getElementById("hero").innerHTML=`<div class="hv"><video src="video/teaser-los-lugares-que-dejamos.mp4" poster="img/tesis-07.jpg" muted ${matchMedia("(prefers-reduced-motion: reduce)").matches?"":"autoplay"} loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload" aria-label="${T("Teaser de Los lugares que dejamos","Teaser for Los lugares que dejamos")}"></video><p class="cap"><a href="#los-lugares-que-dejamos"><b>Los lugares que dejamos</b> · ${T("en postproducción","in post-production")}</a></p></div>`;const v=document.querySelector("#hero video");if(v){v.muted=true;v.play&&v.play().catch(()=>{})}}
 document.getElementById("ph").innerHTML=`<img class="th" src="img/malena.jpg" alt="Retrato de Malena Saggese" style="position:static;object-position:center 25%">`;
 const EN={sub:"Filmmaker",nWork:"Work",nAbout:"About",nContact:"Contact",h1:"Malena Saggese",role:"Filmmaker",also1:"Director and screenwriter",also:"Casting and directing actors",
-intro:"I hold a degree in Audiovisual Arts from the National University of La Plata, Argentina. I love bringing ideas to the screen, creating as part of a team and enjoying the process. Here you can see some of my projects.",
+intro:"I hold a degree in Audiovisual Arts from the National University of La Plata, Argentina. I love bringing ideas to the screen, creating as part of a team and enjoying the process. Here you can see some of my projects:",
 works:"Work",fAll:"All",fMv:"Music videos",fFic:"Fiction",about:"About me",
 b1:"If you've made it this far, I guess you'd like to know a little more about me. I'm Malena Saggese, I'm 23, and what I love most is writing and directing fiction projects and music videos. I'm also often involved in casting and in directing actors.",
 b2:"I grew up in Chivilcoy, a small town in Argentina. I stepped onto a stage for the first time when I was 12, and that's where my journey into storytelling began.",
@@ -257,7 +261,7 @@ c1:'<h2>Education</h2><ul><li><b>Bachelor of Audiovisual Arts</b><span>Major in 
 c2:'<h2>Workshops and courses</h2><ul><li><b>Distribution and production</b><span>UNLP · 2026</span></li><li><b>Foley</b><span>UNLP · 2026</span></li><li><b>Art direction: dialogues between theatre and film</b><span>2025</span></li><li><b>Art and costume workshop</b><span>2025</span></li><li><b>Makeup and forensic FX for audiovisual media</b><span>UNLP · 2024</span></li></ul>',
 c3:'<h2>Languages and tools</h2><ul><li><b>English, advanced</b><span>B2 First</span></li><li><b>Italian, basic</b><span>A1</span></li><li><b>Spanish</b><span>Native</span></li><li><b>Adobe Premiere</b><span>Editing</span></li></ul>',
 c4:'<h2>Other experience</h2><ul><li><b>Work and Travel in the United States</b><span>Four months in Lincoln, New Hampshire, as a receptionist at Loon Mountain and a host at One Love Brewery. Customer service, solving problems on the fly and communicating with very different people.</span></li><li><b>Children&#39;s theatre productions · Teatro La Cueva</b><span>Chivilcoy, Argentina. Actor coordination, backstage, logistics and acting.</span></li></ul>',
-cLab:"Contact",avail:"Available for assistant directing, casting, directing actors and my own projects.",nCv:"CV ↓",lMail:"Email:",lTel:"Phone:",cvBtn:"Download CV (PDF, in Spanish)"};
+cLab:"Contact",avail:"Available for assistant directing, casting, directing actors and my own projects.",nCv:"CV ↓",thx:"Thanks for taking a look at some of my work. If you're interested in what I do or would like to work together, write to me and we'll get in touch.",thxBtn:"Contact",lMail:"Email:",lTel:"Phone:",cvBtn:"Download CV (PDF, in Spanish)"};
 const ES={};document.querySelectorAll("[data-i]").forEach(e=>ES[e.dataset.i]=e.innerHTML);
 function applyLang(first){
  document.documentElement.lang=lang;
