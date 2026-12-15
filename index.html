@@ -247,7 +247,7 @@ function renderGrid(){grid.innerHTML=P.map(L).map(x=>`<a class="work${x.vids&&x.
  document.addEventListener("mouseout",e=>{const w=e.target.closest(".work");if(!w||!w.dataset.flip||w.contains(e.relatedTarget))return;clearInterval(ft);w.querySelectorAll(".flip").forEach(i=>i.remove());delete w.dataset.flip});
 }
 if(embeddable){
- const prevSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&loop=1&playlist=${id}&start=8&disablekb=1&iv_load_policy=3`;
+ const prevSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&loop=1&playlist=${id}&disablekb=1&iv_load_policy=3`;
  const startPrev=f=>{if(f.querySelector("iframe.prev"))return;f.insertAdjacentHTML("beforeend",`<iframe class="prev" tabindex="-1" title="Vista previa" allow="autoplay; encrypted-media" src="${prevSrc(yid(f.dataset.u))}"></iframe>`)};
  const stopPrev=f=>f.querySelectorAll("iframe.prev").forEach(i=>i.remove());
  if(matchMedia("(hover:hover)").matches){
