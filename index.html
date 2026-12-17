@@ -137,14 +137,15 @@ dd{margin:0}
 .pn a:last-child{text-align:right;margin-left:auto}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:22px;text-decoration:none;font-weight:500;font-size:15px}
 .btn:hover{background:var(--ink);color:var(--bg)}
-.bio{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);padding-block:clamp(36px,6vw,80px) clamp(24px,3vw,40px)}
+.bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,540px);gap:clamp(28px,4vw,56px);align-items:start;padding-block:clamp(36px,6vw,80px) clamp(24px,3vw,40px)}
 .bio .ph{aspect-ratio:4/5;background:var(--tile);overflow:hidden;max-width:300px}
 .bio .more{display:inline-flex;align-items:center;gap:10px;margin-top:14px}
 .bio .more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.bio .more i{animation:none}}
-.bio h1{font-size:clamp(40px,5vw,64px);margin-bottom:28px}
-.bio .txt p{font-size:17px;max-width:36em}
+.bio h1{font-size:clamp(32px,3.2vw,42px);margin-bottom:16px}
+.bio .txt p{font-size:15px;line-height:1.6;max-width:36em;margin:0 0 12px}
+.bio .more{font-size:14px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-block:8px clamp(32px,5vw,56px)}
 .cols>div{background:var(--tile);padding:24px 26px;border-radius:6px}
 .cols h2{font-size:clamp(26px,2.4vw,32px);margin-bottom:16px}
